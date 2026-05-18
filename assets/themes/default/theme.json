@@ -1,0 +1,5 @@
+{
+    "primary": [0,255,255],
+    "background": [15,15,15],
+    "font": "font.ttf"
+  }

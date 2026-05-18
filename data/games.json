@@ -1,0 +1,34 @@
+[
+    {
+        "name": "The Last of Us",
+        "path": "d:\\program files\\epic games\\falloutnewvegas\\the last of us.exe",
+        "cover": "assets/covers/5103049.png",
+        "background": "assets/backgrounds/5103049_bg.png",
+        "background_video": null,
+        "bg_mode": "image"
+    },
+    {
+        "name": "Days Gone",
+        "path": "d:\\program files\\epic games\\falloutnewvegas\\days gone.exe",
+        "cover": "assets/covers/5255989.png",
+        "background": "assets/backgrounds/5255989_bg.png",
+        "background_video": null,
+        "bg_mode": "image"
+    },
+    {
+        "name": "Cyberpunk 2077",
+        "path": "d:\\program files\\epic games\\falloutnewvegas\\cyberpunk 2077.exe",
+        "cover": "assets/covers/5209422.png",
+        "background": "assets/backgrounds/5209422_bg.png",
+        "background_video": null,
+        "bg_mode": "image"
+    },
+    {
+        "name": "Minecraft",
+        "path": "d:\\program files\\epic games\\falloutnewvegas\\minecraft.exe",
+        "cover": "assets/covers/38365.png",
+        "background": "assets/backgrounds/38365_bg.png",
+        "background_video": null,
+        "bg_mode": "image"
+    }
+]

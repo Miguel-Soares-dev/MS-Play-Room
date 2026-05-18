@@ -1,0 +1,21 @@
+"""Paleta e tipografia do launcher."""
+
+# Acento ciano (alinhado ao theme.json)
+ACCENT = (0, 212, 255)
+ACCENT_SOFT = (0, 160, 210)
+ACCENT_GLOW = (0, 212, 255)
+
+TEXT_PRIMARY = (245, 248, 255)
+TEXT_SECONDARY = (155, 175, 210)
+TEXT_MUTED = (95, 110, 140)
+
+PANEL_BG = (12, 18, 32, 175)
+PANEL_BORDER = (0, 212, 255, 55)
+PANEL_HIGHLIGHT = (255, 255, 255, 12)
+
+CARD_DESTAQUE = ACCENT
+CARD_CINZA = (75, 85, 110)
+CARD_BRANCO = TEXT_PRIMARY
+
+FONT_UI = "Segoe UI"
+FONT_FALLBACK = "Arial"
