@@ -4,6 +4,8 @@ from urllib.parse import quote
 
 import requests
 
+from src.utils.app_paths import get_backgrounds_dir, get_covers_dir
+
 
 class SteamGridDBService:
 
@@ -192,7 +194,7 @@ class SteamGridDBService:
         return None
 
     def baixar_capa(self, game_id: int | str) -> str | None:
-        os.makedirs("assets/covers", exist_ok=True)
+        save_path = os.path.join(get_covers_dir(), f"{game_id}.png")
 
         image_url = self._first_asset_url(game_id, ["grids"])
         if not image_url:
@@ -203,14 +205,13 @@ class SteamGridDBService:
         if not image_data:
             return None
 
-        save_path = f"assets/covers/{game_id}.png"
         with open(save_path, "wb") as f:
             f.write(image_data)
 
         return save_path
 
     def baixar_fundo(self, game_id: int | str) -> str | None:
-        os.makedirs("assets/backgrounds", exist_ok=True)
+        save_path = os.path.join(get_backgrounds_dir(), f"{game_id}_bg.png")
 
         image_url = self._first_asset_url(game_id, ["heroes", "backgrounds"])
         if not image_url:
@@ -221,7 +222,6 @@ class SteamGridDBService:
         if not image_data:
             return None
 
-        save_path = f"assets/backgrounds/{game_id}_bg.png"
         with open(save_path, "wb") as f:
             f.write(image_data)
 

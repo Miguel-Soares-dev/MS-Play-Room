@@ -18,6 +18,8 @@ from src.managers.game_manager import GameManager
 from src.services.steamgriddb_service import SteamGridDBService
 from src.services.music_service import MusicService
 from src.services.video_bg_service import VideoBgService
+from src.utils.app_paths import resolve_background_path
+from src.utils.resource_path import resource_path
 
 from src.utils.file_utils import normalizar_nome_busca, pegar_nome_jogo
 from src.ui.renderer import draw_card, draw_selection_glow
@@ -56,7 +58,7 @@ class Launcher:
             pygame.DOUBLEBUF | pygame.HWSURFACE,
         )
 
-        icon = pygame.image.load("assets/icon.ico")
+        icon = pygame.image.load(resource_path("assets/icon.ico"))
         pygame.display.set_icon(icon)
 
         pygame.display.set_caption("MS PLAY ROOM")
@@ -127,7 +129,7 @@ class Launcher:
 
         # Música de fundo padrão
         self.sfx_boot.play()
-        pygame.mixer.music.load("assets/sounds/music.mp3")
+        pygame.mixer.music.load(resource_path("assets/sounds/music.mp3"))
         pygame.mixer.music.set_volume(BG_MUSIC_VOLUME)
         pygame.mixer.music.play(-1)
 
@@ -177,11 +179,11 @@ class Launcher:
         def sfx(path):
             return pygame.mixer.Sound(path)
 
-        self.sfx_move   = sfx("assets/sounds/move.wav")
-        self.sfx_select = sfx("assets/sounds/select.wav")
-        self.sfx_boot   = sfx("assets/sounds/boot.wav")
-        self.sfx_create = sfx("assets/sounds/create.wav")
-        self.sfx_delete = sfx("assets/sounds/delete.wav")
+        self.sfx_move   = sfx(resource_path("assets/sounds/move.wav"))
+        self.sfx_select = sfx(resource_path("assets/sounds/select.wav"))
+        self.sfx_boot   = sfx(resource_path("assets/sounds/boot.wav"))
+        self.sfx_create = sfx(resource_path("assets/sounds/create.wav"))
+        self.sfx_delete = sfx(resource_path("assets/sounds/delete.wav"))
 
     def _sys_font(self, size: int, bold: bool = False) -> pygame.font.Font:
         for name in (FONT_UI, FONT_FALLBACK):
@@ -411,7 +413,7 @@ class Launcher:
     # ──────────────────────────────────────────────
 
     def _load_bg_surface(self, game: dict) -> pygame.Surface | None:
-        bg_path = game.get("background")
+        bg_path = resolve_background_path(game.get("background"))
         if not bg_path or not os.path.exists(bg_path):
             return None
 
